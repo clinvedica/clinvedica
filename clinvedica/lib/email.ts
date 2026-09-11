@@ -2,7 +2,10 @@ import { Resend } from 'resend';
 
 const resendApiKey = process.env.RESEND_API_KEY;
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL ?? '';
-const TO_EMAIL = process.env.RESEND_TO_EMAIL ?? '';
+const TO_EMAILS = (process.env.RESEND_TO_EMAIL ?? '')
+  .split(',')
+  .map((email) => email.trim())
+  .filter(Boolean);
 
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
@@ -12,7 +15,7 @@ export type EmailResult = {
 };
 
 function ensureConfigured(): EmailResult | null {
-  if (!resendApiKey || !resend || !FROM_EMAIL || !TO_EMAIL) {
+  if (!resendApiKey || !resend || !FROM_EMAIL || TO_EMAILS.length === 0) {
     return {
       success: false,
       message: 'Email service is not configured. Please contact support directly.',
@@ -69,7 +72,7 @@ export async function sendContactEmail(params: {
   try {
     const { error } = await resend!.emails.send({
       from: FROM_EMAIL,
-      to: TO_EMAIL,
+      to: TO_EMAILS,
       replyTo: email || undefined,
       subject,
       html,
@@ -136,7 +139,7 @@ export async function sendFeasibilityRequestEmail(params: {
   try {
     const { error } = await resend!.emails.send({
       from: FROM_EMAIL,
-      to: TO_EMAIL,
+      to: TO_EMAILS,
       replyTo: email || undefined,
       subject,
       html,
