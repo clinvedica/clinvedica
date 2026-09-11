@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
+import BrandLogo from './BrandLogo';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,18 +20,26 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
+  const navLinks: {
+    href: string;
+    label: string;
+    submenu?: { href?: string; label: string; heading?: boolean }[];
+  }[] = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
-    { 
-      href: '/solutions', 
+    {
+      href: '/solutions',
       label: 'Solutions',
       submenu: [
+        { label: 'Human', heading: true },
         { href: '/solutions/tissue-samples', label: 'Tissue Samples' },
         { href: '/solutions/blood-derivatives', label: 'Blood & Derivatives' },
         { href: '/solutions/biofluids', label: 'Biofluids' },
         { href: '/solutions/matched-sets', label: 'Matched Set Biospecimens' },
-      ]
+        { label: 'Animal', heading: true },
+        { href: '/solutions/animal-tissue-samples', label: 'Animal Tissue Samples' },
+        { href: '/solutions/animal-blood-biofluids', label: 'Animal Blood' },
+      ],
     },
     { href: '/capabilities', label: 'Capabilities' },
     { href: '/feasibility-request', label: 'Feasibility Request' },
@@ -46,6 +55,40 @@ export default function Navbar() {
     return pathname.startsWith(href);
   };
 
+  const renderSubmenuItem = (
+    subLink: { href?: string; label: string; heading?: boolean },
+    onNavigate?: () => void,
+    mobile = false
+  ) => {
+    if (subLink.heading) {
+      return (
+        <div
+          key={`heading-${subLink.label}`}
+          className={`px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400 ${
+            mobile ? 'mt-1' : ''
+          }`}
+        >
+          {subLink.label}
+        </div>
+      );
+    }
+
+    return (
+      <Link
+        key={subLink.href}
+        href={subLink.href!}
+        onClick={onNavigate}
+        className={
+          mobile
+            ? 'block px-4 py-2 rounded-lg text-sm text-gray-600 hover:text-primary-600 hover:bg-primary-50 transition-colors'
+            : 'block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors'
+        }
+      >
+        {subLink.label}
+      </Link>
+    );
+  };
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -55,15 +98,17 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
-          <Link href="/" className="flex flex-col items-start gap-0.7 -ml-3">
-            <img
-              src="/logo.png"
-              alt="Clin Vedica Life Sciences"
-              className="shrink-0 w-[120px] h-auto"
-            />
-            <span className="text-base font-bold leading-tight bg-gradient-to-r from-primary-600 to-teal-600 bg-clip-text text-transparent pl-8">
-              ClinVedica
+        <div className="flex justify-between items-center h-[4.5rem] md:h-[5.25rem]">
+          <Link
+            href="/"
+            className="shrink-0 -ml-1 md:-ml-2"
+            aria-label="Clin Vedica Life Sciences home"
+          >
+            <span className="md:hidden">
+              <BrandLogo size="sm" />
+            </span>
+            <span className="hidden md:inline-flex">
+              <BrandLogo size="md" />
             </span>
           </Link>
 
@@ -82,17 +127,9 @@ export default function Navbar() {
                   {link.label}
                 </Link>
                 {link.submenu && (
-                  <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 border border-gray-100">
+                  <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 border border-gray-100">
                     <div className="py-2">
-                      {link.submenu.map((subLink) => (
-                        <Link
-                          key={subLink.href}
-                          href={subLink.href}
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors"
-                        >
-                          {subLink.label}
-                        </Link>
-                      ))}
+                      {link.submenu.map((subLink) => renderSubmenuItem(subLink))}
                     </div>
                   </div>
                 )}
@@ -103,7 +140,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+            className="lg:hidden shrink-0 p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
             aria-label="Toggle menu"
           >
             {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
@@ -136,16 +173,9 @@ export default function Navbar() {
                   </Link>
                   {link.submenu && (
                     <div className="pl-4 mt-1 space-y-1">
-                      {link.submenu.map((subLink) => (
-                        <Link
-                          key={subLink.href}
-                          href={subLink.href}
-                          onClick={() => setIsOpen(false)}
-                          className="block px-4 py-2 rounded-lg text-sm text-gray-600 hover:text-primary-600 hover:bg-primary-50 transition-colors"
-                        >
-                          {subLink.label}
-                        </Link>
-                      ))}
+                      {link.submenu.map((subLink) =>
+                        renderSubmenuItem(subLink, () => setIsOpen(false), true)
+                      )}
                     </div>
                   )}
                 </div>

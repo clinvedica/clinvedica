@@ -1,22 +1,37 @@
 'use client';
 
+import { useState } from 'react';
 import Hero from '@/components/Hero';
 import FeatureCard from '@/components/FeatureCard';
 import ServiceCard from '@/components/ServiceCard';
 import ProcessStep from '@/components/ProcessStep';
+import SolutionsCategoryToggle, {
+  type SolutionsCategory,
+} from '@/components/SolutionsCategoryToggle';
+import { homeAnimalServices, homeHumanServices } from '@/lib/solutions';
+import AnimalSpeciesGrid from '@/components/AnimalSpeciesGrid';
 import { 
   FiShield, 
   FiGlobe, 
   FiTarget, 
   FiUsers, 
   FiTruck,
-  FiCheckCircle
+  FiCheckCircle,
+  FiUserCheck
 } from 'react-icons/fi';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 
 export default function Home() {
+  const [solutionsCategory, setSolutionsCategory] = useState<SolutionsCategory>('human');
+  const services =
+    solutionsCategory === 'human' ? homeHumanServices : homeAnimalServices;
   const features = [
+    {
+      icon: <FiUserCheck />,
+      title: 'One Point Contact',
+      description: "You'll work with a dedicated project manager—your single point of contact for feasibility, timelines, and risk mitigation throughout the project.",
+    },
     {
       icon: <FiShield />,
       title: 'Uncompromised Quality',
@@ -59,30 +74,121 @@ export default function Home() {
     },
   ];
 
-  const services = [
+  const pastIndications = [
     {
-      title: 'Tissue Samples',
-      description: 'FFPE, frozen, normal adjacent, and diseased tissues that support histology, IHC, molecular profiling, and biomarker discovery. Ideal for translational research, companion diagnostics development, and validation of tissue-based assays.',
-      href: '/solutions/tissue-samples',
-      features: ['FFPE blocks & curls', 'Frozen tissues', 'Normal adjacent & control tissues', 'Tumor subtype-specific collections', 'Use cases: IHC, NGS, biomarker validation'],
+      title: 'Oncology',
+      href: '/therapeutic-area/oncology',
+      items: [
+        'Lung',
+        'Breast',
+        'Stomach',
+        'Kidney',
+        'Liver',
+        'Ovary',
+        'Lymphoma',
+        'Head and Neck',
+        'Esophagus',
+        'Cervical',
+        'Leukemia',
+        'Uterine',
+      ],
     },
     {
-      title: 'Blood & Derivatives',
-      description: 'Serum, plasma, buffy coat, whole blood, PBMC, and BMMNC collected under controlled pre-analytical conditions. Ideal for biomarker discovery, immunophenotyping, genomics, and longitudinal monitoring studies.',
-      href: '/solutions/blood-derivatives',
-      features: ['Serum & plasma panels', 'Buffy coat & whole blood', 'PBMC & BMMNC', 'Stabilized and fresh collections', 'Use cases: flow cytometry, NGS, cytokine profiling'],
+      title: 'Autoimmune Disorders',
+      href: '/therapeutic-area/autoimmune',
+      items: [
+        'Rheumatoid Arthritis',
+        'SLE (Systemic Lupus Erythematosus)',
+        "Sjögren's Syndrome",
+        'Lupus Nephritis',
+        'Polymyositis',
+        'Dermatomyositis',
+        'Systemic Sclerosis',
+        'CREST Syndrome',
+        'Mixed Connective Tissue Disease (MCTD)',
+      ],
     },
     {
-      title: 'Biofluids',
-      description: 'Urine, saliva, CSF, synovial fluid, ascites, aqueous humour, and other matrices to support non-invasive and minimally invasive studies. Ideal for early detection, pharmacodynamic markers, and multi-omics workflows.',
-      href: '/solutions/biofluids',
-      features: ['Urine & saliva', 'CSF & synovial fluid', 'Ascites & other specialized fluids', 'Aliquoting & storage options', 'Use cases: metabolomics, proteomics, liquid biopsy'],
+      title: 'Urology',
+      href: '/therapeutic-area/urology',
+      items: [
+        'Benign Prostatic Hyperplasia (BPH)',
+        'Urinary Tract Infections (UTIs)',
+        'Endometriosis',
+      ],
     },
     {
-      title: 'Matched Set Biospecimens',
-      description: 'Integrated access to tissue, blood, and other biospecimens from the same donor, strengthening correlations across modalities. Ideal for longitudinal studies, multi-omics projects, and precision medicine programs.',
-      href: '/solutions/matched-sets',
-      features: ['Same-donor tissue & blood', 'Multiple timepoints where feasible', 'Linked clinical & pathological data', 'Use cases: multi-omics, precision medicine, translational cohorts'],
+      title: 'Dermatology',
+      href: '/therapeutic-area/dermatology',
+      items: [
+        'Hidradenitis Suppurativa',
+        'Psoriasis',
+        'Atopic Dermatitis',
+        'Scleroderma',
+        'Vitiligo',
+        'Alopecia',
+        'Eczema',
+      ],
+    },
+    {
+      title: 'Infectious Diseases',
+      href: '/therapeutic-area/infectious-diseases',
+      items: [
+        'HIV-1',
+        'HIV-2',
+        'Hepatitis B',
+        'Hepatitis C',
+        'Bacterial and Viral Infections',
+        'Syphilis',
+        'Gonorrhea',
+        'Respiratory Syncytial Virus (RSV)',
+        'Influenza A & B',
+        'Pseudomonas',
+        'Salmonella',
+        'Bordetella',
+      ],
+    },
+    {
+      title: 'Cardiology',
+      href: '/therapeutic-area/cardiology',
+      items: [
+        'Heart Attack (Myocardial Infarction)',
+        'Stroke',
+        'Heart Failure',
+        'Dilated Cardiomyopathy',
+        'Cardiac Amyloidosis (Amyloid Cardiomyopathy)',
+        'Coronary Heart Disease',
+        'Arrhythmia',
+      ],
+    },
+    {
+      title: 'Respiratory Disorders',
+      href: '/therapeutic-area/respiratory',
+      items: [
+        'Idiopathic Pulmonary Fibrosis (IPF)',
+        'Asthma',
+        'Tuberculosis (TB)',
+        'Interstitial Lung Disease (ILD)',
+        'Bronchitis',
+      ],
+    },
+    {
+      title: 'Nephrology',
+      href: '/therapeutic-area/nephrology',
+      items: [
+        'Lupus Nephritis',
+        'Nephrotic Syndrome',
+        'Kidney Failure',
+        'Kidney Stones',
+        'Chronic Kidney Disease (CKD)',
+        'IgA Nephropathy (IgAN)',
+        'ADPKD (Autosomal Dominant Polycystic Kidney Disease)',
+        'PKD (Polycystic Kidney Disease)',
+        'PMN (Primary Membranous Nephropathy)',
+        'DKD (Diabetic Kidney Disease)',
+        'C3G (C3 Glomerulopathy)',
+        'CAMR (Chronic Antibody-Mediated Rejection)',
+      ],
     },
   ];
 
@@ -137,15 +243,17 @@ export default function Home() {
               Delivering Quality Human Biospecimens Worldwide
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Bridging the gap between ambitious research questions and precisely characterized human biospecimens.
+              Bridging the gap between ambitious research questions and data-rich human biospecimens.
             </p>
           </motion.div>
 
           <div className="bg-gradient-to-br from-primary-50 to-teal-50 rounded-2xl p-8 md:p-12">
             <div className="space-y-4 text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center">
               <p>
-                Clin Vedica Life Sciences is a specialist biospecimen partner dedicated to advancing global biomedical research. 
-                We recognize that high-quality, deeply annotated human biospecimens are the foundation of robust discovery, validation, and diagnostic development.
+                Clin Vedica Life Sciences is a specialist biospecimen partner based in Jalandhar, Punjab, India,
+                dedicated to advancing global biomedical research. 
+                We recognize that high-quality, data-rich human biospecimens are the foundation of robust discovery, validation, and diagnostic development—
+                across oncology and non-oncology indications, including autoimmune diseases.
               </p>
               <p>
                 We work with pharmaceutical and biotechnology companies, diagnostics developers, and academic laboratories to provide retrospective collections, 
@@ -206,11 +314,12 @@ export default function Home() {
               Clin Vedica in Numbers
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              A growing network, expanding inventory, and deepening therapeutic area experience.
+              Data-rich human biospecimens across oncology and non-oncology indications, including autoimmune diseases—
+              backed by a growing network and expanding inventory.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto text-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto text-center">
             <div className="bg-white rounded-2xl shadow-md p-8 border border-gray-100 flex flex-col items-center">
               <p className="text-4xl font-extrabold text-primary-600 mb-2">50+</p>
               <p className="text-gray-700 font-semibold mb-1">Partner Institutions</p>
@@ -220,7 +329,14 @@ export default function Home() {
               </p>
             </div>
             <div className="bg-white rounded-2xl shadow-md p-8 border border-gray-100 flex flex-col items-center">
-              <p className="text-4xl font-extrabold text-primary-600 mb-2">15+</p>
+              <p className="text-4xl font-extrabold text-primary-600 mb-2">8+</p>
+              <p className="text-gray-700 font-semibold mb-1">Global Network</p>
+              <p className="text-gray-500 text-sm">
+                International reach through trusted partners supporting multi-region biospecimen programs.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl shadow-md p-8 border border-gray-100 flex flex-col items-center">
+              <p className="text-4xl font-extrabold text-primary-600 mb-2">10+</p>
               <p className="text-gray-700 font-semibold mb-1">Therapeutic Areas</p>
               <p className="text-gray-500 text-sm">
                 Oncology, infectious diseases, metabolic/endocrine, autoimmune, and more as our network expands.
@@ -243,23 +359,47 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Access a Comprehensive Range of Biospecimens
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-gray-600 mb-8">
               Our Solutions
             </p>
+            <SolutionsCategoryToggle
+              value={solutionsCategory}
+              onChange={setSolutionsCategory}
+            />
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {services.map((service, index) => (
-              <ServiceCard
-                key={index}
-                title={service.title}
-                description={service.description}
-                href={service.href}
-                features={service.features}
-                delay={index * 0.1}
-              />
-            ))}
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={solutionsCategory}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div
+                className={`grid grid-cols-1 md:grid-cols-2 gap-8 ${
+                  solutionsCategory === 'animal' ? 'max-w-4xl mx-auto' : ''
+                }`}
+              >
+                {services.map((service, index) => (
+                  <ServiceCard
+                    key={`${solutionsCategory}-${service.href}`}
+                    title={service.title}
+                    description={service.description}
+                    href={service.href}
+                    features={service.features}
+                    delay={index * 0.08}
+                  />
+                ))}
+              </div>
+
+              {solutionsCategory === 'animal' && (
+                <div className="mt-12 bg-gradient-to-br from-primary-50 to-teal-50 rounded-2xl p-8 md:p-12">
+                  <AnimalSpeciesGrid compact />
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
 
           <div className="mt-12 text-center">
             <Link
@@ -324,6 +464,59 @@ export default function Home() {
             >
               Explore Therapeutic Areas
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Indications Covered */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Indications Covered
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Common Disease Indications Worked on in the Past
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {pastIndications.map((category, index) => (
+              <motion.div
+                key={category.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+              >
+                <Link href={category.href} className="block group">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-4 group-hover:text-primary-600 transition-colors">
+                    {category.title}
+                  </h3>
+                </Link>
+                <ul className="space-y-1.5">
+                  {category.items.map((item) => (
+                    <li key={item} className="text-sm text-gray-600 flex items-start">
+                      <span className="text-primary-600 mr-2">•</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={category.href}
+                  className="inline-flex items-center mt-4 text-sm font-semibold text-primary-600 hover:text-teal-600 transition-colors"
+                >
+                  View details
+                </Link>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

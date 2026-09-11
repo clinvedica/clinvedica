@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { FiMail, FiPhone, FiMapPin, FiLinkedin } from 'react-icons/fi';
+import { FiMail, FiMapPin, FiLinkedin } from 'react-icons/fi';
 import FooterContactForm from './FooterContactForm';
+import BrandLogo from './BrandLogo';
+import { GOOGLE_MAPS_URL, OFFICE_ADDRESS } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -10,18 +12,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <Link href="/" className="flex flex-col items-start gap-1 -ml-1">
-              <img
-                src="/logo.png"
-                alt="Clin Vedica Life Sciences"
-                className="shrink-0 w-[120px] h-auto"
-              />
-              <span className="text-base font-bold leading-tight bg-gradient-to-r from-primary-400 to-teal-400 bg-clip-text text-transparent pl-6">
-                ClinVedica
-              </span>
+            <Link href="/" aria-label="Clin Vedica Life Sciences home">
+              <BrandLogo size="md" variant="light" className="items-start" />
             </Link>
             <p className="text-sm text-gray-300">
               Powering Discovery with Ethical, Compliant, and Tailored Biospecimen Solutions.
+              Based in Jalandhar, Punjab, India — serving research partners worldwide.
             </p>
             <div className="flex space-x-4">
               <a
@@ -92,6 +88,16 @@ export default function Footer() {
                   Matched Sets
                 </Link>
               </li>
+              <li>
+                <Link href="/solutions/animal-tissue-samples" className="hover:text-primary-400 transition-colors">
+                  Animal Tissue Samples
+                </Link>
+              </li>
+              <li>
+                <Link href="/solutions/animal-blood-biofluids" className="hover:text-primary-400 transition-colors">
+                  Animal Blood
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -101,16 +107,14 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="flex items-start space-x-3">
                 <FiMapPin className="mt-1 flex-shrink-0 text-primary-400" size={18} />
-                <span className="text-gray-300">
-                  C-2, Sunshine Valley, Suchi Pind,
-                  <br />
-                  Jalandhar, Punjab - 144007, India
-                </span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <FiPhone className="text-primary-400" size={18} />
-                <a href="tel:+917009810865" className="hover:text-primary-400 transition-colors">
-                  +91-7009810865
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-primary-400 transition-colors"
+                  aria-label="Get directions to Clin Vedica office in Google Maps"
+                >
+                  {OFFICE_ADDRESS}
                 </a>
               </li>
               <li className="flex items-center space-x-3">

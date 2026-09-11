@@ -47,10 +47,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...base,
     },
     {
+      url: `${siteUrl}/solutions/animal-tissue-samples`,
+      lastModified: new Date(),
+      ...base,
+    },
+    {
+      url: `${siteUrl}/solutions/animal-blood-biofluids`,
+      lastModified: new Date(),
+      ...base,
+    },
+    {
       url: `${siteUrl}/therapeutic-area`,
       lastModified: new Date(),
       ...base,
     },
+    ...[
+      'oncology',
+      'autoimmune',
+      'urology',
+      'dermatology',
+      'infectious-diseases',
+      'cardiology',
+      'respiratory',
+      'nephrology',
+      'cardiovascular',
+    ].map((slug) => ({
+      url: `${siteUrl}/therapeutic-area/${slug}`,
+      lastModified: new Date(),
+      ...base,
+    })),
     {
       url: `${siteUrl}/capabilities`,
       lastModified: new Date(),
