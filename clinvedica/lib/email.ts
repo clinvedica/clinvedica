@@ -67,7 +67,7 @@ export async function sendContactEmail(params: {
   const text = `${subject}\n\nFrom: ${name} <${email}>${phone ? `\nPhone: ${phone}` : ''}\n\n${message}`;
 
   try {
-    await resend!.emails.send({
+    const { error } = await resend!.emails.send({
       from: FROM_EMAIL,
       to: TO_EMAIL,
       replyTo: email || undefined,
@@ -75,6 +75,14 @@ export async function sendContactEmail(params: {
       html,
       text,
     });
+
+    if (error) {
+      console.error('Resend contact email error:', error);
+      return {
+        success: false,
+        message: 'Failed to send message. Please try again later or contact us directly.',
+      };
+    }
 
     return {
       success: true,
@@ -126,7 +134,7 @@ export async function sendFeasibilityRequestEmail(params: {
   const text = `${subject}\n\nFrom: ${name} <${email}>${phone ? `\nPhone: ${phone}` : ''}\n\n${message}`;
 
   try {
-    await resend!.emails.send({
+    const { error } = await resend!.emails.send({
       from: FROM_EMAIL,
       to: TO_EMAIL,
       replyTo: email || undefined,
@@ -134,6 +142,14 @@ export async function sendFeasibilityRequestEmail(params: {
       html,
       text,
     });
+
+    if (error) {
+      console.error('Resend feasibility email error:', error);
+      return {
+        success: false,
+        message: 'Failed to submit request. Please try again later or contact us directly.',
+      };
+    }
 
     return {
       success: true,
