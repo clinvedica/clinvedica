@@ -83,7 +83,10 @@ export async function sendContactEmail(params: {
       console.error('Resend contact email error:', error);
       return {
         success: false,
-        message: 'Failed to send message. Please try again later or contact us directly.',
+        message:
+          typeof error.message === 'string' && error.message.trim()
+            ? error.message
+            : 'Failed to send message. Please try again later or contact us directly.',
       };
     }
 
@@ -150,7 +153,10 @@ export async function sendFeasibilityRequestEmail(params: {
       console.error('Resend feasibility email error:', error);
       return {
         success: false,
-        message: 'Failed to submit request. Please try again later or contact us directly.',
+        message:
+          typeof error.message === 'string' && error.message.trim()
+            ? error.message
+            : 'Failed to submit request. Please try again later or contact us directly.',
       };
     }
 
