@@ -101,7 +101,7 @@ ${formData.message}
             </h2>
             <p className="text-gray-700 text-sm md:text-base mb-4">
               Share a few details and our team will get back to you with the information you need. For detailed
-              biospecimen feasibility assessments, please use the dedicated request form.
+              biospecimen or AI data feasibility assessments, please use the dedicated request form.
             </p>
             <div className="flex flex-wrap gap-2 mt-2">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-white text-xs font-medium text-primary-700 border border-primary-100">

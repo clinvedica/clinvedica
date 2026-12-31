@@ -16,7 +16,7 @@ export default function Footer() {
               <BrandLogo size="md" variant="light" className="items-start" />
             </Link>
             <p className="text-sm text-gray-300">
-              Powering Discovery with Ethical, Compliant, and Tailored Biospecimen Solutions.
+              Powering Discovery with Ethical, Compliant, and Tailored Biospecimen and Clinical AI Data Solutions.
               Based in Jalandhar, Punjab, India — serving research partners worldwide.
             </p>
             <div className="flex space-x-4">
@@ -86,6 +86,11 @@ export default function Footer() {
               <li>
                 <Link href="/solutions/matched-sets" className="hover:text-primary-400 transition-colors">
                   Matched Sets
+                </Link>
+              </li>
+              <li>
+                <Link href="/solutions/ai-data" className="hover:text-primary-400 transition-colors">
+                  AI Data Services
                 </Link>
               </li>
               <li>

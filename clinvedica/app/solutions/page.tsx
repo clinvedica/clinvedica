@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState, useEffect } from 'react';
+import { Suspense, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import ServiceCard from '@/components/ServiceCard';
 import SolutionsCategoryToggle, {
@@ -11,17 +11,17 @@ import { useSearchParams } from 'next/navigation';
 import { FiArrowRight } from 'react-icons/fi';
 import { animalServices, humanServices } from '@/lib/solutions';
 import AnimalSpeciesGrid from '@/components/AnimalSpeciesGrid';
+import AiDataSection from '@/components/AiDataSection';
+
+function categoryFromParam(param: string | null): SolutionsCategory {
+  return param === 'animal' ? 'animal' : 'human';
+}
 
 function SolutionsContent() {
   const searchParams = useSearchParams();
-  const [category, setCategory] = useState<SolutionsCategory>('human');
-
-  useEffect(() => {
-    const param = searchParams.get('category');
-    if (param === 'animal' || param === 'human') {
-      setCategory(param);
-    }
-  }, [searchParams]);
+  const [category, setCategory] = useState<SolutionsCategory>(() =>
+    categoryFromParam(searchParams.get('category')),
+  );
 
   const services = category === 'human' ? humanServices : animalServices;
 
@@ -62,7 +62,7 @@ function SolutionsContent() {
               transition={{ duration: 0.55, delay: 0.15 }}
               className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto mb-8"
             >
-              Access a Comprehensive Range of Biospecimens for Your Research Needs
+              Access a Comprehensive Range of Biospecimens and Clinical Data for Your Research Needs
             </motion.p>
             <SolutionsCategoryToggle value={category} onChange={handleCategoryChange} />
           </motion.div>
@@ -186,6 +186,8 @@ function SolutionsContent() {
           </motion.div>
         </div>
       </section>
+
+      <AiDataSection className="py-20 bg-gray-50" />
     </div>
   );
 }

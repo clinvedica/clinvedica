@@ -91,8 +91,15 @@ export default function TherapeuticArea() {
               <div className="bg-white rounded-lg p-6 shadow-md">
                 <h3 className="font-semibold text-gray-900 mb-2">Comprehensive Data</h3>
                 <p className="text-gray-600 text-sm">
-                  Access to detailed clinical, pathological, and demographic data relevant to each therapeutic area.
+                  Access to detailed clinical, pathological, and demographic data relevant to each therapeutic area,
+                  including datasets for AI training and validation.
                 </p>
+                <Link
+                  href="/solutions/ai-data"
+                  className="inline-flex mt-3 text-sm font-semibold text-primary-600 hover:text-teal-600 transition-colors"
+                >
+                  Explore AI Data Services
+                </Link>
               </div>
               <div className="bg-white rounded-lg p-6 shadow-md">
                 <h3 className="font-semibold text-gray-900 mb-2">Custom Solutions</h3>

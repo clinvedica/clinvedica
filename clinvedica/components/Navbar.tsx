@@ -36,6 +36,8 @@ export default function Navbar() {
         { href: '/solutions/blood-derivatives', label: 'Blood & Derivatives' },
         { href: '/solutions/biofluids', label: 'Biofluids' },
         { href: '/solutions/matched-sets', label: 'Matched Set Biospecimens' },
+        { label: 'Data', heading: true },
+        { href: '/solutions/ai-data', label: 'AI Data Services' },
         { label: 'Animal', heading: true },
         { href: '/solutions/animal-tissue-samples', label: 'Animal Tissue Samples' },
         { href: '/solutions/animal-blood-biofluids', label: 'Animal Blood' },

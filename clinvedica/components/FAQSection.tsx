@@ -9,11 +9,16 @@ type FAQ = {
   answer: string;
 };
 
-const faqs: FAQ[] = [
+const defaultFaqs: FAQ[] = [
   {
     question: 'What types of biospecimens can Clin Vedica provide?',
     answer:
       'We support a broad range of human biospecimens including FFPE, frozen, and cryopreserved tissues, healthy tissues from healthy donors, extracted DNA and RNA, whole blood and derivatives (serum, plasma, PBMCs), and multiple biofluids such as urine, saliva, CSF, synovial fluid, ascites, aqueous humour, bone marrow, BMMNC, sputum, semen, cord blood, and tears.',
+  },
+  {
+    question: 'Do you provide clinical data for AI and machine learning?',
+    answer:
+      'Yes. We build custom, de-identified clinical datasets for AI training and validation, including pathology, imaging, clinical records, biomarker, treatment, and outcome data. Datasets can be requested on their own or linked to biospecimens.',
   },
   {
     question: 'How long does a typical feasibility assessment take?',
@@ -32,7 +37,13 @@ const faqs: FAQ[] = [
   },
 ];
 
-export default function FAQSection() {
+export default function FAQSection({
+  faqs = defaultFaqs,
+  subtitle = 'Find quick answers to common questions about our biospecimen, AI data, and feasibility services.',
+}: {
+  faqs?: FAQ[];
+  subtitle?: string;
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleIndex = (index: number) => {
@@ -51,7 +62,7 @@ export default function FAQSection() {
         >
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Frequently Asked Questions</h2>
           <p className="text-gray-600 text-sm md:text-base">
-            Find quick answers to common questions about our biospecimen procurement and feasibility process.
+            {subtitle}
           </p>
         </motion.div>
 
@@ -63,6 +74,7 @@ export default function FAQSection() {
                 <button
                   type="button"
                   onClick={() => toggleIndex(index)}
+                  aria-expanded={isOpen}
                   className="w-full flex items-center justify-between px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 >
                   <span className="text-sm md:text-base font-medium text-gray-900">{faq.question}</span>
@@ -84,7 +96,7 @@ export default function FAQSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.25 }}
                     >
-                      <div className="px-5 pb-4 text-sm text-gray-700 border-t border-gray-100">
+                      <div className="px-5 py-4 text-sm text-gray-700 border-t border-gray-100">
                         {faq.answer}
                       </div>
                     </motion.div>

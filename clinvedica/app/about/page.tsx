@@ -2,18 +2,19 @@
 
 import { motion } from 'framer-motion';
 import { FiTarget, FiEye, FiHeart, FiShield } from 'react-icons/fi';
+import AiDataSection from '@/components/AiDataSection';
 
 export default function About() {
   const values = [
     {
       icon: <FiTarget />,
       title: 'Mission',
-      description: 'To provide researchers worldwide with seamless access to high-quality, ethically sourced biospecimens that drive innovation in diagnostics, therapeutics, and drug discovery.',
+      description: 'To provide researchers and AI teams worldwide with seamless access to high-quality, ethically sourced biospecimens and clinical data that drive innovation in diagnostics, therapeutics, and drug discovery.',
     },
     {
       icon: <FiEye />,
       title: 'Vision',
-      description: 'To become the global leader in biospecimen procurement, recognized for our unwavering commitment to quality, ethics, and research excellence.',
+      description: 'To become the global leader in biospecimen and clinical data procurement, recognized for our unwavering commitment to quality, ethics, and research excellence.',
     },
     {
       icon: <FiHeart />,
@@ -23,7 +24,7 @@ export default function About() {
     {
       icon: <FiShield />,
       title: 'Compliance',
-      description: 'We maintain strict adherence to international regulatory standards, ensuring all biospecimens are ethically sourced and fully compliant with global research guidelines.',
+      description: 'We maintain strict adherence to international regulatory standards, ensuring all biospecimens and clinical data are ethically sourced and fully compliant with global research guidelines.',
     },
   ];
 
@@ -44,7 +45,7 @@ export default function About() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto">
-              Bridging the Gap Between Critical Research Needs and Quality Biospecimens from Jalandhar, Punjab, India
+              Bridging the Gap Between Critical Research Needs and Quality Biospecimens and Clinical Data from Jalandhar, Punjab, India
             </p>
           </motion.div>
         </div>
@@ -73,6 +74,10 @@ export default function About() {
                 Our mission is to provide researchers in pharma, biotechnology, diagnostics, and life sciences with seamless access to ethically 
                 sourced samples, underpinned by comprehensive data and unwavering compliance.
               </p>
+              <p className="text-lg text-gray-600 mb-4 leading-relaxed">
+                We extend this expertise to AI and machine learning, preparing de-identified clinical datasets that help
+                teams train and validate models for diagnosis, pathology, and patient outcomes.
+              </p>
               <p className="text-lg text-gray-600 leading-relaxed">
                 With a global network of trusted partners and a commitment to excellence, we ensure that every biospecimen meets the highest 
                 standards of quality, integrity, and regulatory compliance.
@@ -96,6 +101,12 @@ export default function About() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">Global Reach</h3>
                   <p className="text-gray-700">
                     Worldwide network ensuring access to diverse populations and sample types.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">AI-Ready Data</h3>
+                  <p className="text-gray-700">
+                    Structured, annotated clinical datasets built around your model&apos;s requirements.
                   </p>
                 </div>
                 <div>
@@ -130,6 +141,12 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <AiDataSection
+        title="From Biospecimens to AI-Ready Clinical Data"
+        description="The same partner network and ethical standards behind our biospecimens now support clinical data for AI. We work with hospitals and laboratories to source, de-identify, link, and annotate the data your model needs, either as a standalone dataset or alongside matched samples."
+        className="py-20 bg-gradient-to-br from-primary-50 to-teal-50"
+      />
 
       {/* Why Choose Us Section */}
       <section className="py-20 bg-gray-50">
@@ -172,6 +189,11 @@ export default function About() {
                 title: 'Questionnaires, where required',
                 description:
                   'Study-specific questionnaires and data capture support where required to align collections with protocol endpoints.',
+              },
+              {
+                title: 'Clinical data for AI',
+                description:
+                  'Custom datasets with linked pathology, imaging, clinical, and outcome data for AI training and validation.',
               },
             ].map((item, index) => (
               <motion.div

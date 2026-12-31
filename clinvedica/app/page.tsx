@@ -10,6 +10,7 @@ import SolutionsCategoryToggle, {
 } from '@/components/SolutionsCategoryToggle';
 import { homeAnimalServices, homeHumanServices } from '@/lib/solutions';
 import AnimalSpeciesGrid from '@/components/AnimalSpeciesGrid';
+import AiDataSection from '@/components/AiDataSection';
 import { 
   FiShield, 
   FiGlobe, 
@@ -201,7 +202,7 @@ export default function Home() {
     {
       number: 2,
       title: 'Submit your Request',
-      description: 'Send us your specific biospecimen or project requirements, including sample types, quantities, clinical criteria, and timelines.',
+      description: 'Send us your specific biospecimen, AI data, or project requirements, including sample or data types, quantities, clinical criteria, and timelines.',
     },
     {
       number: 3,
@@ -240,7 +241,7 @@ export default function Home() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Delivering Quality Human Biospecimens Worldwide
+              Delivering Quality Human Biospecimens &amp; Clinical Data Worldwide
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Bridging the gap between ambitious research questions and data-rich human biospecimens.
@@ -258,6 +259,10 @@ export default function Home() {
               <p>
                 We work with pharmaceutical and biotechnology companies, diagnostics developers, and academic laboratories to provide retrospective collections, 
                 prospective recruitment, and matched donor sets across key therapeutic areas.
+              </p>
+              <p>
+                We also support AI and machine learning teams with custom clinical datasets, including pathology, imaging,
+                clinical records, treatment histories, and outcomes, prepared for model training and validation.
               </p>
               <p>
                 Every project is executed through a vetted network of hospitals and research centers, combining clinical insight, ethical rigor, and operational excellence 
@@ -411,6 +416,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <AiDataSection className="py-20 bg-gradient-to-br from-primary-50 to-teal-50" />
 
       {/* Therapeutic Area Focus Section */}
       <section className="py-20 bg-white">
@@ -619,7 +626,7 @@ export default function Home() {
               Ready to Power Your Discovery?
             </h2>
             <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-              Share your biospecimen requirements and receive a tailored feasibility assessment from our expert team.
+              Share your biospecimen or AI data requirements and receive a tailored feasibility assessment from our expert team.
             </p>
             <Link
               href="/feasibility-request"

@@ -90,7 +90,14 @@ export default function TherapeuticAreaDetail({ area }: { area: TherapeuticAreaC
                 {area.dataSupport.map((item) => (
                   <li key={item}>• {item}</li>
                 ))}
+                <li>• Custom clinical datasets for AI and machine learning, subject to feasibility.</li>
               </ul>
+              <Link
+                href="/solutions/ai-data"
+                className="inline-flex mt-4 text-sm font-semibold text-primary-600 hover:text-teal-600 transition-colors"
+              >
+                Explore AI Data Services
+              </Link>
             </motion.div>
           </div>
 
