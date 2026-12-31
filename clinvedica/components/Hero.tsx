@@ -33,7 +33,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl md:text-2xl text-gray-700 mb-4"
           >
-            Clin Vedica Life Sciences connects global researchers with ethically sourced, clinically annotated human biospecimens from a pan-India network of hospitals and research centers.
+            Clin Vedica Life Sciences connects global researchers and AI teams with ethically sourced, clinically annotated human biospecimens and clinical datasets from a pan-India network of hospitals and research centers.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -54,7 +54,7 @@ export default function Hero() {
               href="/feasibility-request"
               className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary-600 to-teal-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
             >
-              Request Biospecimen Feasibility
+              Request Feasibility
               <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
@@ -62,6 +62,20 @@ export default function Hero() {
               className="inline-flex items-center px-8 py-4 bg-white text-primary-600 font-semibold rounded-lg border-2 border-primary-600 hover:bg-primary-50 transition-colors duration-300"
             >
               Explore Our Services
+            </Link>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="mt-6"
+          >
+            <Link
+              href="/solutions/ai-data"
+              className="inline-flex items-center text-sm md:text-base font-semibold text-primary-700 hover:text-teal-600 transition-colors"
+            >
+              New: Clinical data for AI &amp; machine learning
+              <FiArrowRight className="ml-2" />
             </Link>
           </motion.div>
         </div>

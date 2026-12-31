@@ -22,7 +22,7 @@ export const LOCATION_SEO_PHRASE =
   "based in Jalandhar, Punjab, India";
 
 export const DEFAULT_SEO_DESCRIPTION =
-  "Clin Vedica Life Sciences in Jalandhar, Punjab, India — ethical, compliant biospecimen solutions for global biomedical research. Tissue samples, blood derivatives, biofluids, and matched sets across oncology and non-oncology indications.";
+  "Clin Vedica Life Sciences in Jalandhar, Punjab, India — ethical, compliant biospecimen solutions for global biomedical research. Tissue samples, blood derivatives, biofluids, matched sets, and clinical AI data across oncology and non-oncology indications.";
 
 export const DEFAULT_SEO_KEYWORDS = [
   "biospecimens",
@@ -37,6 +37,7 @@ export const DEFAULT_SEO_KEYWORDS = [
   "frozen tissue",
   "PBMC",
   "clinical research India",
+  "clinical AI training data",
   "biomedical research Punjab",
   "life sciences Jalandhar",
   "Clin Vedica Life Sciences",

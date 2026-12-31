@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { FiActivity, FiDatabase, FiLayers, FiTrendingUp } from 'react-icons/fi';
 import Link from 'next/link';
+import AiDataSection from '@/components/AiDataSection';
 
 const capabilities = [
   {
@@ -30,6 +31,7 @@ const capabilities = [
     title: 'Data Management & Annotation',
     points: [
       'Structured clinical and pathological data collection',
+      'De-identified, linked datasets for AI training and validation',
       'Configurable data templates aligned with study endpoints',
       'Quality checks to minimize missing or inconsistent fields',
       'Secure, traceable data transfer suitable for regulated studies',
@@ -66,7 +68,7 @@ export default function CapabilitiesPage() {
             </h1>
             <p className="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
               State-of-the-art infrastructure, specialized processes, and coordinated project management to support
-              complex biospecimen-driven research.
+              complex biospecimen and clinical AI data projects.
             </p>
           </motion.div>
         </div>
@@ -127,6 +129,12 @@ export default function CapabilitiesPage() {
           </div>
         </div>
       </section>
+
+      <AiDataSection
+        title="AI Data Capabilities"
+        description="Our data team sources, structures, and quality checks clinical datasets so they are ready for model development and evaluation."
+        className="py-20 bg-gradient-to-br from-primary-50 to-teal-50"
+      />
 
       {/* Metrics / Global Reach */}
       <section className="py-16 bg-gray-50">

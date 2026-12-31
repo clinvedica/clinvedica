@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { AiDataCallout } from '@/components/AiDataSection';
 import { FiArrowLeft, FiCheckCircle } from 'react-icons/fi';
 
 export default function BloodDerivatives() {
@@ -121,6 +122,8 @@ export default function BloodDerivatives() {
               </div>
             </div>
           </motion.div>
+
+          <AiDataCallout />
 
           {/* CTA */}
           <div className="mt-12 text-center">

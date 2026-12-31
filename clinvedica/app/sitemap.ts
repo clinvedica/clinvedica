@@ -47,6 +47,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...base,
     },
     {
+      url: `${siteUrl}/solutions/ai-data`,
+      lastModified: new Date(),
+      ...base,
+    },
+    {
       url: `${siteUrl}/solutions/animal-tissue-samples`,
       lastModified: new Date(),
       ...base,

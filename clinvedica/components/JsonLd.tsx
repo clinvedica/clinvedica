@@ -68,6 +68,7 @@ const organizationSchema = {
     "Biofluids",
     "Oncology biospecimens",
     "Clinical research support",
+    "Clinical data for AI",
   ],
   sameAs: ["https://www.linkedin.com/company/clinvedica"],
 };

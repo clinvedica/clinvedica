@@ -58,7 +58,7 @@ export default function Contact() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto">
-              Get in touch with our Jalandhar, Punjab team to discuss your biospecimen requirements
+              Get in touch with our Jalandhar, Punjab team to discuss your biospecimen or AI data requirements
             </p>
           </motion.div>
         </div>
@@ -76,7 +76,7 @@ export default function Contact() {
           >
             <p className="text-lg text-gray-700">
               Whether you have a general question, would like to explore a potential collaboration, or need more
-              information about our biospecimen solutions, we are here to help.
+              information about our biospecimen and AI data solutions, we are here to help.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -181,6 +181,7 @@ export default function QualityCompliancePage() {
                 <li>• Role-based access controls for sensitive information at sites and central coordination.</li>
                 <li>• Secure data transfer channels and password-protected files where appropriate.</li>
                 <li>• Alignment with applicable data protection expectations in the jurisdictions we operate.</li>
+                <li>• Project-level review of consent and permitted use for clinical datasets used in AI training.</li>
               </ul>
             </div>
           </div>

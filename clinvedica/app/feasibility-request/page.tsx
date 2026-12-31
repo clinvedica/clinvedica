@@ -16,7 +16,7 @@ type SubmitStatus = {
 const steps = [
   'Contact Information',
   'Project Overview',
-  'Sample Requirements',
+  'Sample & Data Needs',
   'Services & Timeline',
   'Review & Submit',
 ];
@@ -70,7 +70,7 @@ export default function FeasibilityRequestPage() {
       if (!formData.objectives.trim()) return 'Please describe your study objectives.';
     }
     if (currentStep === 2) {
-      if (!formData.sampleTypes.trim()) return 'Please specify required sample types.';
+      if (!formData.sampleTypes.trim()) return 'Please specify required sample or data types.';
       if (!formData.sampleQuantity.trim()) return 'Please indicate approximate sample quantities or cohort size.';
       if (!formData.indications.trim()) return 'Please describe the target indications or disease areas.';
     }
@@ -124,9 +124,9 @@ Project Overview
 - Project Title: ${formData.projectTitle}
 - Study Objectives: ${formData.objectives}
 
-Sample Requirements
+Sample & Data Requirements
 - Target Indications / Disease Areas: ${formData.indications}
-- Required Sample Types: ${formData.sampleTypes}
+- Required Sample / Data Types: ${formData.sampleTypes}
 - Approximate Sample Quantities / Cohort Size: ${formData.sampleQuantity}
 - Key Inclusion Criteria: ${formData.inclusionCriteria}
 - Key Exclusion Criteria: ${formData.exclusionCriteria}
@@ -365,7 +365,7 @@ ${formData.additionalInfo}
             </div>
             <div>
               <label htmlFor="sampleTypes" className="block text-sm font-medium text-slate-700 mb-2">
-                Required Sample Types <span className="text-red-500">*</span>
+                Required Sample or Data Types <span className="text-red-500">*</span>
               </label>
               <textarea
                 id="sampleTypes"
@@ -374,7 +374,7 @@ ${formData.additionalInfo}
                 onChange={handleChange}
                 rows={4}
                 className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none text-gray-900"
-                placeholder="e.g., FFPE tumor tissue, matched normal tissue, serum, plasma, PBMC, CSF, etc."
+                placeholder="e.g., FFPE tumor tissue, serum, plasma, PBMC, or AI data such as pathology images, CT scans, and outcome records"
                 required
               />
             </div>
@@ -446,7 +446,7 @@ ${formData.additionalInfo}
                 onChange={handleChange}
                 rows={4}
                 className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none text-gray-900"
-                placeholder="e.g., retrospective collections, prospective recruitment, sample processing, logistics, data management, etc."
+                placeholder="e.g., retrospective collections, prospective recruitment, sample processing, logistics, AI datasets, data annotation, etc."
                 required
               />
             </div>
@@ -571,11 +571,11 @@ ${formData.additionalInfo}
               </div>
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-semibold text-slate-900 mb1">Sample Requirements</h3>
+                  <h3 className="font-semibold text-slate-900 mb-1">Sample &amp; Data Needs</h3>
                   <p className="text-slate-600">
                     <strong>Indications:</strong> {formData.indications || '—'}
                     <br />
-                    <strong>Sample Types:</strong> {formData.sampleTypes || '—'}
+                    <strong>Sample / Data Types:</strong> {formData.sampleTypes || '—'}
                     <br />
                     <strong>Quantities / Cohort Size:</strong> {formData.sampleQuantity || '—'}
                     <br />
@@ -624,7 +624,7 @@ ${formData.additionalInfo}
               </span>
             </h1>
             <p className="text-lg md:text-xl text-slate-700 max-w-3xl mx-auto">
-              Share your biospecimen requirements for a tailored, data-driven feasibility assessment from our expert
+              Share your biospecimen or AI data requirements for a tailored, data-driven feasibility assessment from our expert
               team.
             </p>
           </motion.div>

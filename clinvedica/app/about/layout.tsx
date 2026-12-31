@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'About Us | Biospecimen Partner in Jalandhar, Punjab',
   description:
-    'About Clin Vedica Life Sciences — a Jalandhar, Punjab, India based biospecimen partner delivering ethical, compliant human biospecimens for global biomedical research and drug discovery.',
+    'About Clin Vedica Life Sciences — a Jalandhar, Punjab, India based partner delivering ethical, compliant human biospecimens and clinical AI data for global biomedical research and drug discovery.',
   keywords: [
     'Clin Vedica about',
     'biospecimen company Punjab',
